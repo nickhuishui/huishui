@@ -1,27 +1,37 @@
 ---
-const { sideBarActiveItemID } = Astro.props;
-const activeClass = "bg-base-300"; // For primary color replace with `active` class
+import { LIBRARY_URL } from "../config";
 import { withBase } from "../lib/paths";
+
+const { sideBarActiveItemID } = Astro.props;
+const entries = [
+  { id: "home", title: "首页", path: "" },
+  { id: "knowledge", title: "知识库", path: "knowledge/" },
+  { id: "blog", title: "博客", path: "blog/" },
+  { id: "toolbox", title: "工具箱", path: "toolbox/" },
+  { id: "resources", title: "资源导航", path: "resources/" },
+  { id: "projects", title: "项目展示", path: "projects/" },
+  { id: "library", title: "我的图书馆", path: LIBRARY_URL, external: true },
+  { id: "cv", title: "关于", path: "cv/" },
+  { id: "contact", title: "联系", path: "mailto:yantumanman@163.com" },
+];
 ---
 
-<ul class="menu grow shrink menu-md overflow-y-auto">
-    <li><a class="py-3 text-base" id="home" href={withBase()}>首页</a></li>
-    <li><a class="py-3 text-base" id="knowledge" href={withBase("knowledge")}>知识库</a></li>
-    <li><a class="py-3 text-base" id="wechat" href={withBase("wechat")}>公众号合集</a></li>
-    <li><a class="py-3 text-base" id="ima" href={withBase("ima")}>IMA 知识库</a></li>
-    <li><a class="py-3 text-base" href="https://huishuizhai-library.pages.dev/" target="_blank" rel="noreferrer">我的图书馆</a></li>
-    <li><a class="py-3 text-base" id="blog" href={withBase("blog/")}>博客</a></li>
-    <li><a class="py-3 text-base" id="cv" href={withBase("cv")}>关于</a></li>
-    <li>
+<nav aria-label="主导航">
+  <ul class="menu menu-md w-full">
+    {entries.map(({ id, title, path, external }) => (
+      <li>
         <a
-            class="py-3 text-base"
-            href="mailto:yantumanman@163.com"
-            referrerpolicy="no-referrer-when-downgrade">联系</a
+          class:list={["py-3 text-base", { "bg-base-300": id === sideBarActiveItemID }]}
+          aria-current={id === sideBarActiveItemID ? "page" : undefined}
+          href={withBase(path)}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
         >
-    </li>
-</ul>
-
-<script is:inline define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass }}>
-const activeItemElem = document.getElementById(sideBarActiveItemID);
-activeItemElem && activeItemElem.classList.add(activeClass);
-</script>
+          {title}
+          {external && <span aria-hidden="true">↗</span>}
+          {external && <span class="sr-only">（在新标签页打开）</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

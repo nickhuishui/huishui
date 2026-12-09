@@ -12,9 +12,12 @@
 | PDF 知识文档 | [PDF 文件目录](public/files/knowledge/)、[文档清单](src/data/knowledge.ts) | 每个条目的 `file` 指向对应的 PDF，读者从知识文档页打开。 |
 | 公众号合集 | [合集清单](src/data/wechat.ts) | 按已有条目的格式填写标题、介绍和微信合集分享链接。 |
 | IMA 知识库 | [IMA 清单](src/data/ima.ts) | 每条记录包含标题、主题、简介、标签、分享链接和来源，页面按清单顺序展示。 |
-| 我的图书馆 | [首页](src/pages/index.astro)、[导航菜单](src/components/SideBarMenu.astro) | 首页入口卡片和侧栏导航均链接到独立的图书馆网站。 |
+| 首页与导航 | [首页](src/pages/index.astro)、[导航菜单](src/components/SideBarMenu.astro) | 桌面使用头像侧栏，手机使用顶部按钮展开同一菜单。首页分两排展示主要栏目及资源与项目。 |
+| 资源导航 | [资源页](src/pages/resources.astro)、[合集清单](src/data/wechat.ts)、[IMA 清单](src/data/ima.ts) | 两组链接从清单读取，原来的独立页面保留完整简介和标签。 |
+| 工具箱与项目 | [工具箱](src/pages/toolbox.astro)、[项目页](src/pages/projects.astro) | 工具箱当前显示筹备状态，项目页展示本站及源码链接。 |
+| 我的图书馆 | [站点配置](src/config.ts) | 首页简介和侧栏共用 `LIBRARY_URL`，在新标签页打开独立的图书馆网站。 |
 
-页面入口在 [src/pages](src/pages/)，公共布局在 [src/layouts](src/layouts/)。`.astro` 文件可以在顶部的 `---` 区域导入数据，再在下方的页面模板中展示。首页的资源数量取自各清单的长度。[首页统计](src/data/siteStats.ts)
+页面入口在 [src/pages](src/pages/)，公共布局在 [src/layouts](src/layouts/)。`.astro` 文件可以在顶部的 `---` 区域导入数据，再在下方的页面模板中展示。首页的文档数、文章数和资源链接数分别来自 PDF 清单、博客内容集合和两份资源清单。[资源计数](src/data/siteStats.ts)
 
 ## 新增内容
 

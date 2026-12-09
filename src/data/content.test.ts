@@ -75,10 +75,10 @@ describe("content metadata", () => {
     expect(imaKnowledgeBases.map((item) => item.title)).toContain("学习资料库");
   });
 
-  test("uses the public pen name on the homepage hero", () => {
+  test("uses Nick as the homepage introduction title", () => {
     const homePage = readFileSync(join(process.cwd(), "src/pages/index.astro"), "utf8");
 
-    expect(homePage).toContain(">辉水先生</h1>");
+    expect(homePage).toContain(">Nick</h1>");
   });
 
   test("uses the public pen name throughout source content", () => {

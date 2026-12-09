@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { imaKnowledgeBases } from "../data/ima";
+import { wechatCollections } from "../data/wechat";
+import { withBase } from "../lib/paths";
+
+const sections = [
+  { title: "公众号合集", items: wechatCollections, path: "wechat/" },
+  { title: "IMA 知识库", items: imaKnowledgeBases, path: "ima/" },
+];
+---
+
+<BaseLayout title="资源导航 | 辉水先生" description="辉水先生整理的公众号合集与 IMA 知识库链接。" sideBarActiveItemID="resources">
+  <section class="grid gap-6">
+    <h1 class="text-3xl font-bold">资源导航</h1>
+    <div class="grid items-start gap-5 md:grid-cols-2">
+      {sections.map(({ title, items, path }) => (
+        <section class="rounded-lg border border-base-300 bg-base-100 p-5">
+          <h2 class="text-xl font-bold">{title}</h2>
+          <p class="mt-1 text-sm text-base-content/70">{items.length} 条链接</p>
+          <ul class="mt-3 divide-y divide-base-300">
+            {items.map((item) => (
+              <li>
+                <a class="flex items-start justify-between gap-3 py-3 link-hover" href={item.url} target="_blank" rel="noreferrer">
+                  {item.title}
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only">（在新标签页打开）</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-sm btn-outline mt-4" href={withBase(path)}>查看简介与标签</a>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
