@@ -59,7 +59,7 @@ describe("content metadata", () => {
   });
 
   test("lists all IMA knowledge base links", () => {
-    expect(imaKnowledgeBases).toHaveLength(8);
+    expect(imaKnowledgeBases).toHaveLength(14);
     expect(
       imaKnowledgeBases.every((item) =>
         item.url.startsWith("https://ima.qq.com/wiki/"),
@@ -67,6 +67,12 @@ describe("content metadata", () => {
     ).toBe(true);
     expect(imaKnowledgeBases.map((item) => item.title)).toContain("考研英语");
     expect(imaKnowledgeBases.map((item) => item.title)).toContain("钟");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("图书馆");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("Markdown 语法");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("PPT 模板");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("英语外刊");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("英语听力库");
+    expect(imaKnowledgeBases.map((item) => item.title)).toContain("学习资料库");
   });
 
   test("uses the public pen name on the homepage hero", () => {
