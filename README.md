@@ -7,7 +7,7 @@
 | 要修改的内容 | 仓库里的位置 | 页面如何使用 |
 | --- | --- | --- |
 | 个人介绍与联系方式 | [首页](src/pages/index.astro)、[个人介绍页](src/pages/cv.astro) | 修改年级、研究方向或邮箱时，检查两个页面对应的文字和邮件链接。 |
-| 头像和导航 | [头像](public/images/avatar.jpg)、[侧栏](src/components/SideBar.astro)、[导航菜单](src/components/SideBarMenu.astro) | 保留头像文件名即可沿用现有引用。 |
+| 头像、分享预览和导航 | [头像](public/images/avatar.jpg)、[页面元数据](src/components/BaseHead.astro)、[侧栏](src/components/SideBar.astro)、[导航菜单](src/components/SideBarMenu.astro) | 默认分享预览图使用头像。社交平台可能缓存旧预览，部署后重新生成分享卡片或等待缓存更新。 |
 | 博客与随笔 | [文章目录](src/content/blog/)、[文章字段定义](src/content/config.ts) | 每篇文章一个 Markdown 文件。首页按发布日期展示最新三篇。 |
 | PDF 知识文档 | [PDF 文件目录](public/files/knowledge/)、[文档清单](src/data/knowledge.ts) | 每个条目的 `file` 指向对应的 PDF，读者从知识文档页打开。 |
 | 公众号合集 | [合集清单](src/data/wechat.ts) | 按已有条目的格式填写标题、介绍和微信合集分享链接。 |

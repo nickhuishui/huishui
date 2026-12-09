@@ -11,7 +11,7 @@ export interface Props {
 	ogType?: string;
 }
 
-const { title, description, image = withBase("site-card.svg"), ogType = 'website' } = Astro.props;
+const { title, description, image = withBase("images/avatar.jpg"), ogType = 'website' } = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -31,6 +31,7 @@ const { title, description, image = withBase("site-card.svg"), ogType = 'website
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image:alt" content="辉水先生的头像" />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
