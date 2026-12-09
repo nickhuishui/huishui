@@ -12,6 +12,7 @@
 | PDF 知识文档 | [PDF 文件目录](public/files/knowledge/)、[文档清单](src/data/knowledge.ts) | 每个条目的 `file` 指向对应的 PDF，读者从知识文档页打开。 |
 | 公众号合集 | [合集清单](src/data/wechat.ts) | 按已有条目的格式填写标题、介绍和微信合集分享链接。 |
 | IMA 知识库 | [IMA 清单](src/data/ima.ts) | 每条记录包含标题、主题、简介、标签、分享链接和来源，页面按清单顺序展示。 |
+| 我的图书馆 | [首页](src/pages/index.astro)、[导航菜单](src/components/SideBarMenu.astro) | 首页入口卡片和侧栏导航均链接到独立的图书馆网站。 |
 
 页面入口在 [src/pages](src/pages/)，公共布局在 [src/layouts](src/layouts/)。`.astro` 文件可以在顶部的 `---` 区域导入数据，再在下方的页面模板中展示。首页的资源数量取自各清单的长度。[首页统计](src/data/siteStats.ts)
 

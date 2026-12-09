@@ -38,7 +38,7 @@ const last_posts = posts.slice(0, 3);
       }
     </div>
 
-    <div class="grid gap-5 lg:grid-cols-3">
+    <div class="grid gap-5 lg:grid-cols-4">
       <a class="rounded-lg border border-base-300 bg-base-100 p-6 transition hover:border-base-content/40 hover:shadow-md" href={withBase("knowledge")}>
         <div class="text-sm font-bold text-base-content/60">LOCAL DOCUMENTS</div>
         <h2 class="mt-3 text-2xl font-bold">知识文档</h2>
@@ -58,6 +58,13 @@ const last_posts = posts.slice(0, 3);
         <h2 class="mt-3 text-2xl font-bold">IMA 知识库</h2>
         <p class="mt-3 leading-7 text-base-content/70">物理、数学、考研资料、数学建模等外部知识库入口。</p>
         <div class="mt-5 text-sm text-base-content/60">已收录 {imaKnowledgeBases.length} 个知识库</div>
+      </a>
+
+      <a class="rounded-lg border border-base-300 bg-base-100 p-6 transition hover:border-base-content/40 hover:shadow-md" href="https://huishuizhai-library.pages.dev/" target="_blank" rel="noreferrer">
+        <div class="text-sm font-bold text-base-content/60">MY LIBRARY</div>
+        <h2 class="mt-3 text-2xl font-bold">我的图书馆</h2>
+        <p class="mt-3 leading-7 text-base-content/70">访问我的图书馆，浏览和管理个人藏书。</p>
+        <div class="mt-5 text-sm text-base-content/60">在新页面打开</div>
       </a>
     </div>
 
