@@ -36,6 +36,14 @@ tags: ["量子力学"]
 
 内容测试会校验三份清单的数量、PDF 文件路径以及 PDF 分类顺序。增减条目时，在同一提交中按实际内容更新对应断言。[内容测试](src/data/content.test.ts)
 
+## 链接分享预览图
+
+网页侧栏头像和链接分享卡片是两处独立设置。侧栏显示头像不代表微信或手机浏览器能自动拿它生成预览图。分享卡片读取页面头部的 Open Graph 元数据，默认图片在 [BaseHead.astro](src/components/BaseHead.astro) 中设置为 `images/avatar.jpg`，文件来自 `public/images/avatar.jpg`。浏览器标签页图标则由 `public/favicon.svg` 单独控制。
+
+更换全站默认分享图时，替换 `public/images/avatar.jpg`，或者修改 `BaseHead.astro` 中的默认图片路径。分享图片地址必须能从公网直接访问。部署后可检查首页源代码里的 `og:image` 是否指向 `https://nickhuishui.github.io/huishui/images/avatar.jpg`，并单独打开该图片确认能正常加载。
+
+若网站页面已更新而分享卡片仍显示旧图，先确认 GitHub Actions 的 `build` 和 `deploy` 均成功，再重新分享链接。微信、浏览器或其他平台可能缓存旧卡片，可以等待缓存刷新，或使用该平台提供的链接预览刷新工具重新抓取。
+
 ## 本地预览与验证
 
 在仓库根目录执行以下命令。当前部署工作流使用 Node.js 22 和 pnpm 11.10.0。
